@@ -1,0 +1,96 @@
+@baseUrl = http://localhost:3001
+
+### 1. Database health (200)
+GET {{baseUrl}}/health/database
+
+###
+
+### 2. GET all movies (200)
+GET {{baseUrl}}/movies
+
+###
+
+### 3a. GET existing movie by ID (200)
+GET {{baseUrl}}/movies/1
+
+###
+
+### 3b. GET missing movie by ID (404)
+GET {{baseUrl}}/movies/99999
+
+###
+
+### 4a. POST valid movie (201)
+POST {{baseUrl}}/movies
+Content-Type: application/json
+
+{
+  "title": "Dune",
+  "director": "Denis Villeneuve",
+  "year": 2021
+}
+
+###
+
+### 4b. POST invalid movie - missing fields (400)
+POST {{baseUrl}}/movies
+Content-Type: application/json
+
+{
+  "title": ""
+}
+
+###
+
+### 5a. PUT complete replacement (200)
+PUT {{baseUrl}}/movies/2
+Content-Type: application/json
+
+{
+  "title": "Inception",
+  "director": "Christopher Nolan",
+  "year": 2010
+}
+
+###
+
+### 5b. PUT incomplete body (400)
+PUT {{baseUrl}}/movies/1
+Content-Type: application/json
+
+{
+  "title": "Only Title"
+}
+
+###
+
+### 6a. PATCH one field (200)
+PATCH {{baseUrl}}/movies/2
+Content-Type: application/json
+
+{
+  "year": 2011
+}
+
+###
+
+### 6b. PATCH empty body (400)
+PATCH {{baseUrl}}/movies/1
+Content-Type: application/json
+
+{}
+
+###
+
+### 7a. DELETE existing movie - first time (204)
+DELETE {{baseUrl}}/movies/2
+
+###
+
+### 7b. DELETE same movie - second time (404)
+DELETE {{baseUrl}}/movies/1
+
+###
+
+### 8. Filter and sort (200)
+GET {{baseUrl}}/movies?director=Josh&year=2012&atitle=Avengers
