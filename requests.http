@@ -11,7 +11,7 @@ GET {{baseUrl}}/movies
 ###
 
 ### 3a. GET existing movie by ID (200)
-GET {{baseUrl}}/movies/1
+GET {{baseUrl}}/movies/3
 
 ###
 
@@ -25,9 +25,9 @@ POST {{baseUrl}}/movies
 Content-Type: application/json
 
 {
-  "title": "Dune",
-  "director": "Denis Villeneuve",
-  "year": 2021
+  "title": "Thor 4",
+  "director": "Quentin Taratino",
+  "year": 2022
 }
 
 ###
