@@ -19,15 +19,16 @@ GET {{baseUrl}}/movies/3
 GET {{baseUrl}}/movies/99999
 
 ###
+GET {{baseUrl}}/movies/hello
 
 ### 4a. POST valid movie (201)
 POST {{baseUrl}}/movies
 Content-Type: application/json
 
 {
-  "title": "Thor 4",
-  "director": "Quentin Taratino",
-  "year": 2022
+  "title": "Transformers",
+  "director": "Michael Bay",
+  "year": 2007
 }
 
 ###
@@ -43,13 +44,13 @@ Content-Type: application/json
 ###
 
 ### 5a. PUT complete replacement (200)
-PUT {{baseUrl}}/movies/2
+PUT {{baseUrl}}/movies/6
 Content-Type: application/json
 
 {
-  "title": "Inception",
-  "director": "Christopher Nolan",
-  "year": 2010
+  "title": "Avengers 2",
+  "director": "Josh Whedon",
+  "year": 2015
 }
 
 ###
@@ -65,11 +66,11 @@ Content-Type: application/json
 ###
 
 ### 6a. PATCH one field (200)
-PATCH {{baseUrl}}/movies/2
+PATCH {{baseUrl}}/movies/1
 Content-Type: application/json
 
 {
-  "year": 2011
+  "year": 2016
 }
 
 ###
