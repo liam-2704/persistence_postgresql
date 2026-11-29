@@ -3,9 +3,11 @@ import express from "express";
 import morgan from "morgan";
 import pool from "./db.js";
 import movieRouter from "./routes/movies.js";
+import notFoundHandler from "./middleware/notFoundHandler.js";
+import errorHandler from "./middleware/errorHandler.js";
 
 const app = express();
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 3001;c
 
 app.use(morgan("dev"));
 app.use(express.json());
@@ -35,6 +37,10 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: "Internal server error" });
 });
 
+app.use(notFoundHandler);
+app.use(errorHandler);
+
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
+

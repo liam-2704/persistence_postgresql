@@ -1,4 +1,4 @@
-import express from "express";
+/*import express from "express";
 import pool from "../db.js";
 
 const router = express.Router();
@@ -273,5 +273,28 @@ router.delete("/:id", async (req, res, next) => {
     next(error);
   }
 });
+
+export default router;
+
+*/
+import validateMovieId from "../middleware/validateMovieId";
+import express from "express";
+import {
+  getMovies,
+  getMovieById,
+  addMovie,
+  replaceMovie,
+  updateMovie,
+  deleteMovie,
+} from "../controllers/movieController";
+
+const router = express.Router();
+
+router.get("/", getMovies);
+router.get("/:id",validateMovieId, getMovieById);
+router.post("/",validateMovieId,addMovie);
+router.put("/:id",validateMovieId,replaceMovie);
+router.patch("/:id",validateMovieId,updateMovie);
+router.delete("/:id",validateMovieId, deleteMovie);
 
 export default router;
