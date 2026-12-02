@@ -66,7 +66,7 @@ Content-Type: application/json
 ###
 
 ### 6a. PATCH one field (200)
-PATCH {{baseUrl}}/movies/1
+PATCH {{baseUrl}}/movies/6
 Content-Type: application/json
 
 {
@@ -84,12 +84,12 @@ Content-Type: application/json
 ###
 
 ### 7a. DELETE existing movie - first time (204)
-DELETE {{baseUrl}}/movies/2
+DELETE {{baseUrl}}/movies/6
 
 ###
 
 ### 7b. DELETE same movie - second time (404)
-DELETE {{baseUrl}}/movies/1
+DELETE {{baseUrl}}/movies/6
 
 ###
 
