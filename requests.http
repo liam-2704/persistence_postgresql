@@ -95,3 +95,30 @@ DELETE {{baseUrl}}/movies/6
 
 ### 8. Filter and sort (200)
 GET {{baseUrl}}/movies?director=Josh&year=2012&atitle=Avengers
+
+### 9. POST email and password
+POST http://localhost:3001/auth/register
+Content-Type: application/json
+
+{
+  "email": "student@example.com",
+  "password": "StrongPassword123!"
+}
+
+### Invalid Login (wrong email)
+POST http://localhost:3001/auth/login
+Content-Type: application/json
+
+{
+  "email": "hoanglam.duong@tuni.fi",
+  "password": "Strongpassword123!"
+}
+
+### Invalid Login (wrong password)
+POST http://localhost:3001/auth/login
+Content-Type: application/json
+
+{
+  "email" : "student@example.com",
+  "password" : "Wrongpassword123"
+}

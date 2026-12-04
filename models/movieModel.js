@@ -152,3 +152,21 @@ export async function remove(id) {
 
   return result.rows[0] || null;
 }
+
+export async function findByEmail(email) {
+  const result = await pool.query (
+    `
+      SELECT
+          id,
+          email,
+          password_hash,
+          role,
+          created_at
+      FROM users
+      WHERE LOWER(email) = LOWER($1)
+      `,
+      [email]
+  );
+
+  return result.rows[0] || null;
+}

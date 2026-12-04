@@ -8,14 +8,14 @@ export async function findByEmail(email) {
             email,
             password_hash,
             role,
-            created_at,
+            created_at
         FROM users
         WHERE LOWER(email) = LOWER($1)
         `,
         [email]
     );
 
-    return results.rows[0] || null;
+    return result.rows[0] || null;
 }
 
 export async function create ({email, passwordHash, role = "user"}) {
